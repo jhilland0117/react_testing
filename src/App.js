@@ -8,6 +8,27 @@ const user = {
   imageSize: 90,
 }
 
+const products = [
+  { title: 'cabbage', id: 1},
+  { title: 'Garlic', id: 2},
+];
+
+function Transform() {
+  // transform products into list jsx
+  const listItems = products.map(product =>
+    <li key={product.id}>
+      {product.title}
+    </li>
+  );
+
+  return (
+    <div>
+      <ul>{listItems}</ul>
+    </div>
+  );
+}
+
+
 function App() {
   return (
     <div className="App">
@@ -18,6 +39,7 @@ function App() {
         </p>
         <MyButton/>
         <Content/>
+        <Transform/>
       </header>
     </div>
   );
